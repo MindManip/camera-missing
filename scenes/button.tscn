@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cuas2q3mta4gu"]
+
+[ext_resource type="Script" uid="uid://darke2xw6vdc1" path="res://scripts/button.gd" id="1_mi6dp"]
+[ext_resource type="Texture2D" uid="uid://qcyx67gka33m" path="res://assets/object sprites.png" id="2_rhj8v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3q610"]
+atlas = ExtResource("2_rhj8v")
+region = Rect2(0, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i7y4x"]
+atlas = ExtResource("2_rhj8v")
+region = Rect2(96, 0, 96, 96)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_rhj8v"]
+radius = 24.0
+
+[node name="Button" type="Area2D" unique_id=92326921]
+script = ExtResource("1_mi6dp")
+
+[node name="Idle Sprite" type="Sprite2D" parent="." unique_id=2139282323]
+texture = SubResource("AtlasTexture_3q610")
+
+[node name="Pushed Sprite" type="Sprite2D" parent="." unique_id=1773824926]
+visible = false
+texture = SubResource("AtlasTexture_i7y4x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1777933554]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_rhj8v")

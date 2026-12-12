@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dstcyxlm1wrjg"]
+
+[ext_resource type="Texture2D" uid="uid://prht23cwsf7i" path="res://assets/warehouse tilemap.png" id="1_bkp1e"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_y0upk"]
+texture = ExtResource("1_bkp1e")
+texture_region_size = Vector2i(96, 96)
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_jougr"]
+tile_size = Vector2i(96, 96)
+sources/0 = SubResource("TileSetAtlasSource_y0upk")
+
+[node name="Background" type="TileMapLayer" unique_id=1511895328]
+z_index = -5
+tile_set = SubResource("TileSet_jougr")

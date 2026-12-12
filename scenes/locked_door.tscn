@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dkqo6gsy6aakk"]
+
+[ext_resource type="Script" uid="uid://cfmlqwwfjiu06" path="res://scripts/locked_door.gd" id="1_4vqge"]
+[ext_resource type="Texture2D" uid="uid://qcyx67gka33m" path="res://assets/object sprites.png" id="2_30sld"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ql41k"]
+atlas = ExtResource("2_30sld")
+region = Rect2(0, 96, 192, 24)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l08xa"]
+atlas = ExtResource("2_30sld")
+region = Rect2(0, 120, 192, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ua4a5"]
+size = Vector2(192, 20)
+
+[node name="Locked Door" type="StaticBody2D" unique_id=838758282]
+collision_layer = 2
+script = ExtResource("1_4vqge")
+
+[node name="ClosedSprite" type="Sprite2D" parent="." unique_id=1667825028]
+texture = SubResource("AtlasTexture_ql41k")
+
+[node name="OpenSprite" type="Sprite2D" parent="." unique_id=709693266]
+visible = false
+texture = SubResource("AtlasTexture_l08xa")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=356176093]
+shape = SubResource("RectangleShape2D_ua4a5")

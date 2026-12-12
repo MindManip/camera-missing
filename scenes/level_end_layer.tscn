@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c08itl2h2js07"]
+
+[ext_resource type="Script" uid="uid://b4q54bo7ygrw3" path="res://scripts/level_end_layer.gd" id="1_xtlh1"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_xtlh1"]
+action = &"start"
+
+[sub_resource type="Shortcut" id="Shortcut_vdtr3"]
+events = [SubResource("InputEventAction_xtlh1")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_emlfs"]
+action = &"quit"
+
+[sub_resource type="Shortcut" id="Shortcut_ody3e"]
+events = [SubResource("InputEventAction_emlfs")]
+
+[node name="Level End Layer" type="CanvasLayer" unique_id=972853004]
+process_mode = 3
+layer = 3
+script = ExtResource("1_xtlh1")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=702814148]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16319999, 0.32, 0.25728, 0.6862745)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1382038663]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1375322763]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Cleared Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1548270295]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Level Clear!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Next Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1430184923]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+shortcut = SubResource("Shortcut_vdtr3")
+text = "NEXT"
+
+[node name="Quit Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=147214552]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+shortcut = SubResource("Shortcut_ody3e")
+text = "QUIT"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Next Button" to="." method="_on_next_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit Button" to="." method="_on_quit_button_pressed"]

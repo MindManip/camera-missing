@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://20shdy61k1ur"]
+
+[ext_resource type="Script" uid="uid://dka36wx1vtio0" path="res://scripts/camera_control.gd" id="1_cvpoc"]
+[ext_resource type="Texture2D" uid="uid://cu0ku5mgned0t" path="res://assets/pointer texture.png" id="2_kod1s"]
+[ext_resource type="Script" uid="uid://1voaxbv17vfd" path="res://scripts/pointer.gd" id="2_tmlye"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kod1s"]
+radius = 48.0
+
+[node name="camera control" type="CharacterBody2D" unique_id=279914643]
+collision_layer = 4
+motion_mode = 1
+script = ExtResource("1_cvpoc")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=653292994]
+z_index = 10
+
+[node name="pointer" type="CharacterBody2D" parent="." unique_id=86767251]
+z_index = 10
+collision_mask = 7
+motion_mode = 1
+script = ExtResource("2_tmlye")
+
+[node name="Sprite2D" type="Sprite2D" parent="pointer" unique_id=525149551]
+texture = ExtResource("2_kod1s")
+
+[node name="pointer collision" type="CollisionShape2D" parent="pointer" unique_id=1908682728]
+shape = SubResource("CircleShape2D_kod1s")
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=2118386565]
+polygon = PackedVector2Array(464, -272, 448, -256, -448, -256, -448, 256, 448, 256, 448, -256, 464, -272, 464, 272, -464, 272, -464, -272)

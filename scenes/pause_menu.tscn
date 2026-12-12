@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://bexh4t0t2l23o"]
+
+[ext_resource type="Script" uid="uid://cystnute53td1" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_n87rw"]
+action = &"start"
+
+[sub_resource type="Shortcut" id="Shortcut_uahpa"]
+events = [SubResource("InputEventAction_n87rw")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_emlfs"]
+action = &"quit"
+
+[sub_resource type="Shortcut" id="Shortcut_n87rw"]
+events = [SubResource("InputEventAction_emlfs")]
+
+[node name="Pause Menu" type="CanvasLayer" unique_id=179374326]
+process_mode = 3
+script = ExtResource("1_n87rw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=549954858]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16470589, 0.32156864, 0.25882354, 0.6862745)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1994522681]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1044708262]
+custom_minimum_size = Vector2(0, 360)
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Paused Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1277793468]
+custom_minimum_size = Vector2(0, 180)
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "PAUSED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Resume Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=99242755]
+process_mode = 2
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+shortcut = SubResource("Shortcut_uahpa")
+text = "RESUME"
+
+[node name="Quit Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=598852314]
+process_mode = 2
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+shortcut = SubResource("Shortcut_n87rw")
+text = "QUIT"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Resume Button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit Button" to="." method="_on_quit_button_pressed"]

@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://j12t0fe6skl7"]
+
+[ext_resource type="Script" uid="uid://wg8cs4d087br" path="res://scripts/end_area.gd" id="1_y172h"]
+[ext_resource type="Texture2D" uid="uid://wceo46gx88bf" path="res://assets/End Area.png" id="2_v0u8t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l2yyy"]
+atlas = ExtResource("2_v0u8t")
+region = Rect2(0, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7y0ok"]
+atlas = ExtResource("2_v0u8t")
+region = Rect2(192, 0, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_js8hl"]
+atlas = ExtResource("2_v0u8t")
+region = Rect2(0, 192, 192, 192)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6c2al"]
+atlas = ExtResource("2_v0u8t")
+region = Rect2(192, 192, 192, 192)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yb6pf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l2yyy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7y0ok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_js8hl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6c2al")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_tqeqt"]
+radius = 24.0
+
+[node name="End Area" type="Area2D" unique_id=2007162679]
+script = ExtResource("1_y172h")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1333646633]
+sprite_frames = SubResource("SpriteFrames_yb6pf")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1201630740]
+shape = SubResource("CircleShape2D_tqeqt")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
