@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://byaix45m2an5g"]
 
 [ext_resource type="Script" uid="uid://f6osh5lnwm3d" path="res://scripts/time_layer.gd" id="1_heora"]
-[ext_resource type="Theme" uid="uid://bdk6xokce7jkn" path="res://scenes/button theme.tres" id="2_5ccsy"]
+[ext_resource type="Theme" uid="uid://bdk6xokce7jkn" path="res://button theme.tres" id="2_5ccsy"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_xtlh1"]
 action = &"start"
