@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bexh4t0t2l23o"]
 
 [ext_resource type="Script" uid="uid://cystnute53td1" path="res://scripts/pause_menu.gd" id="1_n87rw"]
+[ext_resource type="Theme" uid="uid://bdk6xokce7jkn" path="res://scenes/button theme.tres" id="2_myx47"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_n87rw"]
 action = &"start"
@@ -49,18 +50,43 @@ vertical_alignment = 1
 
 [node name="Resume Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=99242755]
 process_mode = 2
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(350, 60)
 layout_mode = 2
+theme = ExtResource("2_myx47")
 theme_override_font_sizes/font_size = 32
 shortcut = SubResource("Shortcut_uahpa")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Resume Button" unique_id=1495602900]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
 text = "RESUME"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Quit Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=598852314]
 process_mode = 2
+custom_minimum_size = Vector2(0, 60)
 layout_mode = 2
+theme = ExtResource("2_myx47")
 theme_override_font_sizes/font_size = 32
 shortcut = SubResource("Shortcut_n87rw")
+
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Quit Button" unique_id=1304415614]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 36
 text = "QUIT"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Resume Button" to="." method="_on_resume_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Quit Button" to="." method="_on_quit_button_pressed"]
