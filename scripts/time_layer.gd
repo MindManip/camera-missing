@@ -7,9 +7,9 @@ class_name TimeLayer
 @onready var color_bg: ColorRect = $ColorRect
 @onready var contents_container: CenterContainer = $CenterContainer
 @onready var end_area: EndArea = $"../End Area"
-
+@onready var button_audio: AudioStreamPlayer = $"button audio"
+@onready var late_audio: AudioStreamPlayer = $"late audio"
 var active := true
-
 signal lost_level
 
 func _ready() -> void:
@@ -32,14 +32,19 @@ func _on_timer_timeout() -> void:
 	get_tree().paused = true
 	color_bg.visible = true
 	contents_container.visible = true
+	late_audio.play()
 
 func on_level_ended():
 	active = false
 
 func _on_try_again_button_pressed() -> void:
 	get_tree().paused = false
+	button_audio.play()
+	await button_audio.finished
 	get_tree().reload_current_scene()
 
 func _on_quit_button_pressed() -> void:
 	get_tree().paused = false
+	button_audio.play()
+	await button_audio.finished
 	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")

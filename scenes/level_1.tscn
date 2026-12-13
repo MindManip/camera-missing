@@ -34,3 +34,5 @@ visible = false
 
 [node name="Time Layer" parent="." unique_id=2012010994 instance=ExtResource("9_e3sih")]
 level_time = 20
+
+[node name="button audio" type="AudioStreamPlayer2D" parent="." unique_id=227569830]

@@ -1,7 +1,12 @@
 [gd_scene format=3 uid="uid://c08itl2h2js07"]
 
 [ext_resource type="Script" uid="uid://b4q54bo7ygrw3" path="res://scripts/level_end_layer.gd" id="1_xtlh1"]
+[ext_resource type="FontFile" uid="uid://cvybwgxagkh0y" path="res://assets/GrinchedRegular.otf" id="2_ody3e"]
 [ext_resource type="Theme" uid="uid://bdk6xokce7jkn" path="res://button theme.tres" id="2_vdtr3"]
+[ext_resource type="Script" uid="uid://c3d17okkvvjpc" path="res://scripts/tween_button.gd" id="3_emlfs"]
+[ext_resource type="FontFile" uid="uid://c0j7k1hn0sbrj" path="res://assets/KiwiSoda.ttf" id="5_j23wk"]
+[ext_resource type="AudioStream" uid="uid://bmx1osuew6gwu" path="res://assets/sounds/button pressed.wav" id="6_moqpd"]
+[ext_resource type="AudioStream" uid="uid://bb0c8f6es3la7" path="res://assets/sounds/level won.wav" id="7_qdrax"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_xtlh1"]
 action = &"start"
@@ -26,7 +31,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.16319999, 0.32, 0.25728, 0.6862745)
+color = Color(0.078431375, 0.14901961, 0.12156863, 0.6862745)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1382038663]
 anchors_preset = 15
@@ -44,7 +49,11 @@ alignment = 1
 [node name="Cleared Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1548270295]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.015686275, 0.32941177, 0.20392157, 0)
+theme_override_colors/font_outline_color = Color(0.38431373, 0.7490196, 0.6039216, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_ody3e")
+theme_override_font_sizes/font_size = 96
 text = "Level Clear!"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -56,6 +65,7 @@ size_flags_horizontal = 4
 theme = ExtResource("2_vdtr3")
 theme_override_font_sizes/font_size = 32
 shortcut = SubResource("Shortcut_vdtr3")
+script = ExtResource("3_emlfs")
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Next Button" unique_id=115786326]
 layout_mode = 1
@@ -64,7 +74,9 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.9254902, 0.73333335, 0.8627451, 1)
+theme_override_fonts/font = ExtResource("5_j23wk")
+theme_override_font_sizes/font_size = 32
 text = "NEXT"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -76,6 +88,7 @@ size_flags_horizontal = 4
 theme = ExtResource("2_vdtr3")
 theme_override_font_sizes/font_size = 32
 shortcut = SubResource("Shortcut_ody3e")
+script = ExtResource("3_emlfs")
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Quit Button" unique_id=163555933]
 layout_mode = 1
@@ -84,10 +97,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 36
+theme_override_colors/font_color = Color(0.9254902, 0.73333335, 0.8627451, 1)
+theme_override_fonts/font = ExtResource("5_j23wk")
+theme_override_font_sizes/font_size = 32
 text = "QUIT"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="button audio" type="AudioStreamPlayer" parent="." unique_id=2057916467]
+stream = ExtResource("6_moqpd")
+volume_db = -7.0
+
+[node name="won audio" type="AudioStreamPlayer" parent="." unique_id=990310609]
+stream = ExtResource("7_qdrax")
+volume_db = -5.0
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Next Button" to="." method="_on_next_button_pressed"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Quit Button" to="." method="_on_quit_button_pressed"]

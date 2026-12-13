@@ -2,6 +2,11 @@
 
 [ext_resource type="Script" uid="uid://f6osh5lnwm3d" path="res://scripts/time_layer.gd" id="1_heora"]
 [ext_resource type="Theme" uid="uid://bdk6xokce7jkn" path="res://button theme.tres" id="2_5ccsy"]
+[ext_resource type="FontFile" uid="uid://cvybwgxagkh0y" path="res://assets/GrinchedRegular.otf" id="2_daiof"]
+[ext_resource type="FontFile" uid="uid://c0j7k1hn0sbrj" path="res://assets/KiwiSoda.ttf" id="2_pc2va"]
+[ext_resource type="Script" uid="uid://c3d17okkvvjpc" path="res://scripts/tween_button.gd" id="3_4va2t"]
+[ext_resource type="AudioStream" uid="uid://bmx1osuew6gwu" path="res://assets/sounds/button pressed.wav" id="6_3ocb8"]
+[ext_resource type="AudioStream" uid="uid://d3s57q1vq7kdg" path="res://assets/sounds/level lost.wav" id="7_twiee"]
 
 [sub_resource type="InputEventAction" id="InputEventAction_xtlh1"]
 action = &"start"
@@ -20,6 +25,7 @@ process_mode = 3
 script = ExtResource("1_heora")
 
 [node name="Timer" type="Timer" parent="." unique_id=858783988]
+process_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1806084056]
 offset_right = 40.0
@@ -34,14 +40,20 @@ layout_mode = 2
 
 [node name="Time Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1782828214]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_pc2va")
+theme_override_font_sizes/font_size = 32
 text = "TIME: "
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Seconds Label" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1708274513]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_pc2va")
+theme_override_font_sizes/font_size = 32
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -51,7 +63,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.16319999, 0.32, 0.25728, 0.6862745)
+color = Color(0.0765, 0.15, 0.1206, 0.6862745)
 
 [node name="CenterContainer" type="CenterContainer" parent="." unique_id=1734961719]
 anchors_preset = 15
@@ -69,17 +81,23 @@ alignment = 1
 [node name="Late Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=432438958]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-theme_override_font_sizes/font_size = 64
+theme_override_colors/font_color = Color(0.015686275, 0.32941177, 0.20392157, 0)
+theme_override_colors/font_outline_color = Color(0.38431373, 0.7490196, 0.6039216, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("2_daiof")
+theme_override_font_sizes/font_size = 96
 text = "Too Late!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Try Again Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1183548081]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(350, 60)
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("2_5ccsy")
 theme_override_font_sizes/font_size = 32
 shortcut = SubResource("Shortcut_heora")
+script = ExtResource("3_4va2t")
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Try Again Button" unique_id=822039801]
 layout_mode = 1
@@ -88,16 +106,21 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.9254902, 0.73333335, 0.8627451, 1)
+theme_override_fonts/font = ExtResource("2_pc2va")
+theme_override_font_sizes/font_size = 32
 text = "TRY AGAIN"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Quit Button" type="Button" parent="CenterContainer/VBoxContainer" unique_id=296704277]
-custom_minimum_size = Vector2(350, 0)
+custom_minimum_size = Vector2(350, 60)
 layout_mode = 2
+size_flags_horizontal = 4
 theme = ExtResource("2_5ccsy")
 theme_override_font_sizes/font_size = 32
 shortcut = SubResource("Shortcut_5ccsy")
+script = ExtResource("3_4va2t")
 
 [node name="Label" type="Label" parent="CenterContainer/VBoxContainer/Quit Button" unique_id=740223295]
 layout_mode = 1
@@ -106,9 +129,20 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_colors/font_color = Color(0.9254902, 0.73333335, 0.8627451, 1)
+theme_override_fonts/font = ExtResource("2_pc2va")
+theme_override_font_sizes/font_size = 32
 text = "QUIT"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="button audio" type="AudioStreamPlayer" parent="." unique_id=2125894745]
+stream = ExtResource("6_3ocb8")
+volume_db = -7.0
+
+[node name="late audio" type="AudioStreamPlayer" parent="." unique_id=234500731]
+stream = ExtResource("7_twiee")
+volume_db = -5.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Try Again Button" to="." method="_on_try_again_button_pressed"]

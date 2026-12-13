@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://20shdy61k1ur"]
 
 [ext_resource type="Script" uid="uid://dka36wx1vtio0" path="res://scripts/camera_control.gd" id="1_cvpoc"]
+[ext_resource type="Script" uid="uid://bqm6pvnhpbhki" path="res://scripts/camera.gd" id="2_gtx3x"]
 [ext_resource type="Texture2D" uid="uid://cu0ku5mgned0t" path="res://assets/pointer texture.png" id="2_kod1s"]
 [ext_resource type="Script" uid="uid://1voaxbv17vfd" path="res://scripts/pointer.gd" id="2_tmlye"]
 
@@ -13,7 +14,9 @@ motion_mode = 1
 script = ExtResource("1_cvpoc")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=653292994]
+process_mode = 3
 z_index = 10
+script = ExtResource("2_gtx3x")
 
 [node name="pointer" type="CharacterBody2D" parent="." unique_id=86767251]
 z_index = 10

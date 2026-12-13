@@ -1,6 +1,17 @@
 [gd_scene format=4 uid="uid://dp7nj8q30sdsu"]
 
 [ext_resource type="PackedScene" uid="uid://dstcyxlm1wrjg" path="res://scenes/background.tscn" id="1_kq7ac"]
+[ext_resource type="Texture2D" uid="uid://cq8slgbql45vj" path="res://assets/camera-missing end message.png" id="2_6e1uj"]
+[ext_resource type="Script" uid="uid://nfx7jr2xwy5j" path="res://scripts/title.gd" id="3_87vmq"]
+[ext_resource type="FontFile" uid="uid://c0j7k1hn0sbrj" path="res://assets/KiwiSoda.ttf" id="4_g44xs"]
+[ext_resource type="AudioStream" uid="uid://dvfwlcoew0eyq" path="res://assets/sounds/fast swoosh.mp3" id="5_g44xs"]
+[ext_resource type="AudioStream" uid="uid://dnggc5o3cry0m" path="res://assets/sounds/victory.mp3" id="6_vj8vg"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_vj8vg"]
+random_pitch = 1.2240535
+random_volume_offset_db = 2.0
+streams_count = 1
+stream_0/stream = ExtResource("5_g44xs")
 
 [node name="EndScreen" type="CanvasLayer" unique_id=852936598]
 
@@ -23,16 +34,30 @@ theme_override_constants/margin_bottom = 100
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/MarginContainer" unique_id=1436994141]
 layout_mode = 2
+theme_override_constants/separation = 24
 
-[node name="Thanks Label" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=405366055]
+[node name="TextureRect" type="TextureRect" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=2041226878]
 layout_mode = 2
-theme_override_font_sizes/font_size = 48
-text = "THANK YOU FOR PLAYING."
-horizontal_alignment = 1
+texture = ExtResource("2_6e1uj")
+script = ExtResource("3_87vmq")
 
-[node name="Thanks Label2" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1763999735]
+[node name="message" type="Label" parent="CenterContainer/MarginContainer/VBoxContainer" unique_id=1763999735]
 custom_minimum_size = Vector2(750, 0)
 layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.015686275, 0.32941177, 0.20392157, 1)
+theme_override_colors/font_outline_color = Color(0.42745098, 0.7254902, 0.60784316, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("4_g44xs")
 theme_override_font_sizes/font_size = 24
-text = "The Player has reunited with his camera now, and it is all thanks to you. He will never be able to forget the help he received from you. Don't mind if he calls again for help. Have a beautiful day :)"
+text = "The Player has reunited with his camera now, and it is all thanks to you. He will never be able to forget the help he received from you. Don't mind if he calls again. Have a beautiful day :)"
 autowrap_mode = 3
+
+[node name="swoosh audio" type="AudioStreamPlayer" parent="." unique_id=1179232630]
+stream = SubResource("AudioStreamRandomizer_vj8vg")
+volume_db = -10.0
+
+[node name="victory audio" type="AudioStreamPlayer" parent="." unique_id=195592106]
+stream = ExtResource("6_vj8vg")
+volume_db = -5.0
+autoplay = true

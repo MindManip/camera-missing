@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://d3s57q1vq7kdg"
+path="res://.godot/imported/level lost.wav-61b30d230f57250e579d95cc89acb842.sample"
+
+[deps]
+
+source_file="res://assets/sounds/level lost.wav"
+dest_files=["res://.godot/imported/level lost.wav-61b30d230f57250e579d95cc89acb842.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

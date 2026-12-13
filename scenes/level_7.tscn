@@ -1,18 +1,21 @@
 [gd_scene format=4 uid="uid://b62j2uoi4xcpa"]
 
-[ext_resource type="Script" uid="uid://dni3orfxd70q3" path="res://scripts/last_level.gd" id="1_fsh38"]
+[ext_resource type="Script" uid="uid://cc4wkjhrv46ye" path="res://scripts/level.gd" id="1_q4s3e"]
 [ext_resource type="PackedScene" uid="uid://20shdy61k1ur" path="res://scenes/camera.tscn" id="2_q4s3e"]
+[ext_resource type="PackedScene" uid="uid://dp7nj8q30sdsu" path="res://scenes/end_screen.tscn" id="2_uk7qm"]
 [ext_resource type="PackedScene" uid="uid://cafiqbmolibln" path="res://scenes/tilemap.tscn" id="3_uk7qm"]
 [ext_resource type="PackedScene" uid="uid://dstcyxlm1wrjg" path="res://scenes/background.tscn" id="4_jw05p"]
 [ext_resource type="PackedScene" uid="uid://j12t0fe6skl7" path="res://scenes/end_area.tscn" id="5_7tfso"]
 [ext_resource type="PackedScene" uid="uid://bexh4t0t2l23o" path="res://scenes/pause_menu.tscn" id="6_36u6r"]
 [ext_resource type="PackedScene" uid="uid://byaix45m2an5g" path="res://scenes/time_layer.tscn" id="8_quy6o"]
 [ext_resource type="PackedScene" uid="uid://cuas2q3mta4gu" path="res://scenes/button.tscn" id="9_8mhbk"]
+[ext_resource type="PackedScene" uid="uid://c08itl2h2js07" path="res://scenes/level_end_layer.tscn" id="9_jw05p"]
 [ext_resource type="PackedScene" uid="uid://b1ynfh8gl76ij" path="res://scenes/reset_button.tscn" id="10_cdv58"]
 [ext_resource type="PackedScene" uid="uid://dkqo6gsy6aakk" path="res://scenes/locked_door.tscn" id="11_g3jes"]
 
 [node name="Level 7" type="Node2D" unique_id=585392014]
-script = ExtResource("1_fsh38")
+script = ExtResource("1_q4s3e")
+next_level = ExtResource("2_uk7qm")
 
 [node name="camera control" parent="." unique_id=279914643 instance=ExtResource("2_q4s3e")]
 position = Vector2(-1248, -816)
@@ -31,6 +34,8 @@ visible = false
 
 [node name="Time Layer" parent="." unique_id=2012010994 instance=ExtResource("8_quy6o")]
 level_time = 35
+
+[node name="Level End Layer" parent="." unique_id=972853004 instance=ExtResource("9_jw05p")]
 
 [node name="Buttons" type="Node" parent="." unique_id=1764407150]
 

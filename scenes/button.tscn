@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://darke2xw6vdc1" path="res://scripts/button.gd" id="1_mi6dp"]
 [ext_resource type="Texture2D" uid="uid://qcyx67gka33m" path="res://assets/object sprites.png" id="2_rhj8v"]
+[ext_resource type="AudioStream" uid="uid://dt1nup0lkxiqv" path="res://assets/sounds/button on.wav" id="3_i7y4x"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_3q610"]
 atlas = ExtResource("2_rhj8v")
@@ -27,3 +28,6 @@ texture = SubResource("AtlasTexture_i7y4x")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1777933554]
 position = Vector2(0, -8)
 shape = SubResource("CircleShape2D_rhj8v")
+
+[node name="on audio" type="AudioStreamPlayer2D" parent="." unique_id=206038890]
+stream = ExtResource("3_i7y4x")
